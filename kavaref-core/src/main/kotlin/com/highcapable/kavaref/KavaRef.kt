@@ -211,8 +211,9 @@ class KavaRef private constructor() {
          * @return [MethodResolver] or null.
          */
         fun firstMethodOrNull(condition: MethodCondition<T>): MethodResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return method(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return method(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -230,8 +231,9 @@ class KavaRef private constructor() {
          * @return [MethodResolver] or null.
          */
         fun lastMethodOrNull(condition: MethodCondition<T>): MethodResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return method(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return method(condition).lastOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -258,8 +260,9 @@ class KavaRef private constructor() {
          * @return [MethodResolver] or null.
          */
         inline fun firstMethodOrNull(condition: MethodCondition<T>.() -> Unit = {}): MethodResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return method(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return method(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -277,8 +280,9 @@ class KavaRef private constructor() {
          * @return [MethodResolver] or null.
          */
         inline fun lastMethodOrNull(condition: MethodCondition<T>.() -> Unit = {}): MethodResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return method(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return method(condition).lastOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -313,8 +317,9 @@ class KavaRef private constructor() {
          * @return [ConstructorResolver] or null.
          */
         fun firstConstructorOrNull(condition: ConstructorCondition<T>): ConstructorResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return constructor(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return constructor(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -332,8 +337,9 @@ class KavaRef private constructor() {
          * @return [ConstructorResolver] or null.
          */
         fun lastConstructorOrNull(condition: ConstructorCondition<T>): ConstructorResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return constructor(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return constructor(condition).lastOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -360,8 +366,9 @@ class KavaRef private constructor() {
          * @return [ConstructorResolver] or null.
          */
         inline fun firstConstructorOrNull(condition: ConstructorCondition<T>.() -> Unit = {}): ConstructorResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return constructor(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return constructor(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -379,8 +386,9 @@ class KavaRef private constructor() {
          * @return [ConstructorResolver] or null.
          */
         inline fun lastConstructorOrNull(condition: ConstructorCondition<T>.() -> Unit = {}): ConstructorResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return constructor(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return constructor(condition).lastOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -415,8 +423,9 @@ class KavaRef private constructor() {
          * @return [FieldResolver] or null.
          */
         fun firstFieldOrNull(condition: FieldCondition<T>): FieldResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return field(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return field(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -434,8 +443,9 @@ class KavaRef private constructor() {
          * @return [FieldResolver] or null.
          */
         fun lastFieldOrNull(condition: FieldCondition<T>): FieldResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return field(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return field(condition).lastOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -462,8 +472,9 @@ class KavaRef private constructor() {
          * @return [FieldResolver] or null.
          */
         inline fun firstFieldOrNull(condition: FieldCondition<T>.() -> Unit = {}): FieldResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return field(condition).firstOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return field(condition).firstOrNull().also { configuration.optional = previous }
         }
 
         /**
@@ -481,8 +492,9 @@ class KavaRef private constructor() {
          * @return [FieldResolver] or null.
          */
         inline fun lastFieldOrNull(condition: FieldCondition<T>.() -> Unit = {}): FieldResolver<T>? {
-            if (configuration.optional == MemberCondition.Configuration.Optional.NO) optional(true)
-            return field(condition).lastOrNull()
+            val previous = configuration.optional
+            if (previous == MemberCondition.Configuration.Optional.NO) optional(true)
+            return field(condition).lastOrNull().also { configuration.optional = previous }
         }
     }
 }
